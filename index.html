@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saanvi — Voice-First Desktop AI Copilot</title>
+  <meta name="description" content="Saanvi is a modular, local-first Windows voice assistant by Bhuvana Chandra featuring 71 zero-token local skills, 12 voice shortcuts, and fail-closed safety guardrails.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Saanvi home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-text">
+          <strong>Saanvi</strong>
+          <small>Voice-First Desktop Copilot</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#demo">Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#skills">71 Skills</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#safety">Safety</a>
+        <a href="#testing">Testing</a>
+        <a href="#credits">Credits</a>
+        <a href="#run-locally" class="nav-cta">Run Locally</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO & OVERVIEW -->
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Local-First Windows Assistant · Created by Bhuvana Chandra
+          </div>
+          <h1>A voice-first desktop copilot built to <span class="accent-gradient">act locally first</span>.</h1>
+          <p class="hero-lead">
+            Saanvi is a modular Python 3.11+ voice assistant designed as a <strong>doer and productivity hub</strong> rather than a chat-only wrapper. Routine utterances resolve through <strong>71 zero-token local skill handlers</strong>, spoken timers, and compound commands directly on the PC — reserving cloud LLMs for complex reasoning, briefings, and research.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">Try Simulated Demo</a>
+            <a class="btn btn-secondary" href="#skills">Explore 71 Skills</a>
+            <a class="btn btn-ghost" href="#run-locally">Run With Your Own Key</a>
+          </div>
+
+          <dl class="hero-stats" aria-label="Key metrics">
+            <div class="stat-card">
+              <dt>Local Skills</dt>
+              <dd>71</dd>
+              <span>16 builtin · 19 extra · 36 wave-2</span>
+            </div>
+            <div class="stat-card">
+              <dt>Local Token Cost</dt>
+              <dd>0</dd>
+              <span>Deterministic local-first routing</span>
+            </div>
+            <div class="stat-card">
+              <dt>Voice Shortcuts</dt>
+              <dd>12</dd>
+              <span>Hey Spark–inspired expansions</span>
+            </div>
+            <div class="stat-card">
+              <dt>Verified</dt>
+              <dd>11 &amp; 66</dd>
+              <span>11/11 unit tests · 66/66 live phrases</span>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-panel" aria-label="Execution preview card">
+          <div class="panel-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="panel-title">saanvi · local-first dispatch preview</span>
+            <span class="pill pill-safe">0 tokens</span>
+          </div>
+          <div class="panel-body">
+            <div class="wave-bar" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="preview-exchange">
+              <div class="preview-line">
+                <span class="role-tag role-user">Voice</span>
+                <p>"Hey Saanvi, set a tea timer for 1 minute"</p>
+              </div>
+              <div class="preview-route">
+                Wake check (180s window) → <code>TimerService</code> → 0 LLM tokens
+              </div>
+              <div class="preview-line">
+                <span class="role-tag role-saanvi">Saanvi</span>
+                <p>Tea timer set for 1 minute. I will let you know when time is up.</p>
+              </div>
+            </div>
+
+            <div class="preview-divider"></div>
+
+            <div class="preview-exchange">
+              <div class="preview-line">
+                <span class="role-tag role-user">Voice</span>
+                <p>"Shutdown the computer"</p>
+              </div>
+              <div class="preview-route route-guard">
+                Confirm-gated guardrail → <code>services/spoken_confirm.py</code> (Fail-closed)
+              </div>
+              <div class="preview-line">
+                <span class="role-tag role-guard">Guard</span>
+                <p>Shut down this computer. Should I go ahead? (Unclear reply defaults to NO.)</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SIMULATED DEMO -->
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Interactive Sandbox</div>
+          <h2>Try Saanvi in Your Browser</h2>
+          <p class="section-sub">
+            Test wake-word routing, spoken timers, local skills, shortcuts, and destructive-action guardrails right here.
+          </p>
+        </div>
+
+        <div class="sim-banner" role="note">
+          <span class="pill pill-amber">Simulated Demo</span>
+          <p>
+            <strong>100% browser-only simulation:</strong> replies come from a local scripted table with zero paid API calls, zero API keys, and zero access to your computer. Any destructive or OS-level command (shutdown, delete, screenshot, typing, processes, files) is explicitly flagged <strong>Desktop only</strong> and never executes.
+          </p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-controls">
+            <form id="demo-form" class="demo-form" autocomplete="off">
+              <label class="sr-only" for="demo-input">Type a sample voice command for Saanvi</label>
+              <input
+                id="demo-input"
+                type="text"
+                placeholder='Try "set a tea timer for 1 minute", "what time is it", or "shutdown the computer"'
+                maxlength="180"
+                required
+              >
+              <button type="submit" class="btn btn-primary">Send Phrase</button>
+              <button type="button" id="demo-clear" class="btn btn-ghost">Reset Log</button>
+            </form>
+
+            <div class="demo-presets-wrap">
+              <span class="presets-label">Quick sample phrases:</span>
+              <div id="demo-presets" class="preset-chips" role="group" aria-label="Sample command phrases"></div>
+            </div>
+
+            <div id="demo-timers" class="demo-timers" aria-live="polite" hidden></div>
+          </div>
+
+          <div class="demo-transcript" id="demo-log" role="log" aria-live="polite" aria-label="Simulated Saanvi responses">
+            <div class="demo-empty" id="demo-empty">
+              Type a command above or tap any sample chip — or click any example phrase in the 71 Skills or Shortcuts tables below.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">System Design</div>
+          <h2>Local-First Architecture &amp; Execution Pipeline</h2>
+          <p class="section-sub">
+            Every spoken or typed command walks a deterministic five-stage pipeline so routine work stays instant and free of cloud token cost.
+          </p>
+        </div>
+
+        <ol class="pipeline-grid" aria-label="Five-stage execution pipeline">
+          <li class="pipeline-step">
+            <span class="step-num">01</span>
+            <h3>Wake Word &amp; Attention Window</h3>
+            <p>Listens for <code>"Hey Saanvi"</code>, <code>"Hi Saanvi"</code>, <code>"Hello Saanvi"</code>, or <code>"Saanvi"</code>, then holds an active follow-up window (<code>SAANVI_AWAKE_S</code>, default <code>180s</code>) so multi-turn commands flow without repeating the wake phrase.</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-num">02</span>
+            <h3>Spoken Timers</h3>
+            <p><code>services/voice_timers.py</code> intercepts named timer creation, listing, and cancellation immediately with <strong>0 LLM tokens</strong>.</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-num">03</span>
+            <h3>Local Skills &amp; Compound Chaining</h3>
+            <p><code>services/skills/</code> dispatches <strong>71 active local handlers</strong> and splits compound utterances like <code>"open my downloads and take a screenshot"</code> — all at <strong>0 LLM tokens</strong>.</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-num">04</span>
+            <h3>Voice Shortcuts</h3>
+            <p><code>services/voice_shortcuts.py</code> matches <code>config/shortcuts.json</code> triggers and expands compact phrases into structured, voice-friendly LLM prompts.</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-num">05</span>
+            <h3>Intent Router &amp; Multi-Provider LLM Brain</h3>
+            <p>Routes open-ended reasoning, research, automation orchestration, project scaffolding, translation, and memory recall through <code>services/llm_router.py</code>.</p>
+          </li>
+        </ol>
+
+        <div class="stack-grid">
+          <article class="card">
+            <div class="card-badge">Runtime &amp; Orchestration</div>
+            <h3>Python 3.11+ Desktop Core</h3>
+            <p>Orchestrated from <code>main.py</code> with <code>python-dotenv</code>, <code>pyyaml</code>, <code>psutil</code>, <code>pyautogui</code>, <code>playwright</code>, <code>cryptography</code>, and optional local <code>fastapi</code>/<code>uvicorn</code> bridges &amp; metrics on port <code>8008</code>.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">Speech-to-Text (STT)</div>
+            <h3>Whisper + Google Speech Fallback</h3>
+            <p><code>SpeechRecognition</code> with Whisper (<code>STT_ENGINE=whisper</code>) and Google fallback (<code>STT_ENGINE_FALLBACK=google</code>), ambient noise calibration, barge-in interruption, up to 4-minute long-question capture, and keyboard <code>INPUT_MODE=text</code>.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">Text-to-Speech (TTS)</div>
+            <h3>Context-Aware ElevenLabs Voice</h3>
+            <p>Uses <code>eleven_multilingual_v2</code> with emotion/situation tuning across <code>greeting</code>, <code>normal</code>, <code>error</code>, and <code>excited</code> profiles, <code>BargeIn</code> interruption, and clean console fallback when offline or unconfigured.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">LLM Routing Chain</div>
+            <h3>Multi-Provider Fallback Router</h3>
+            <p>OpenAI-compatible routing across <strong>OpenAI</strong> (<code>gpt-4o-mini</code>), <strong>Groq</strong> (<code>llama-3.3-70b-versatile</code>), <strong>OpenRouter</strong>, <strong>Gemini</strong> (<code>gemini-2.0-flash</code>), local <strong>Ollama</strong> (<code>llama3.2</code>), custom endpoints, ordered <code>LLM_FALLBACK_PROVIDERS</code>, and optional <code>USE_WEB_LLM</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIZED SKILLS INVENTORY (71 ACTIVE HANDLERS) -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Complete Local Inventory</div>
+          <h2>71 Active Local Skill Handlers</h2>
+          <p class="section-sub">
+            16 builtin + 19 extra + 36 wave-2 handlers organized across 13 categories, plus spoken timers and compound chaining. Stock and crypto handlers were intentionally removed and verified absent in regression tests.
+          </p>
+        </div>
+
+        <div class="skills-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter skills by sandbox mode">
+            <button type="button" class="filter-btn is-active" data-mode="all">All (71)</button>
+            <button type="button" class="filter-btn" data-mode="browser-safe">Browser-Safe (29)</button>
+            <button type="button" class="filter-btn" data-mode="desktop-only">Desktop-Only (42)</button>
+          </div>
+
+          <div class="skills-controls-right">
+            <label class="sr-only" for="skill-category-select">Filter by category</label>
+            <select id="skill-category-select" class="select-input">
+              <option value="all">All Categories (A–M)</option>
+            </select>
+
+            <label class="sr-only" for="skill-search">Search skills</label>
+            <input
+              id="skill-search"
+              type="search"
+              class="search-input"
+              placeholder="Search handler, phrase, or description..."
+            >
+          </div>
+        </div>
+
+        <div class="skills-summary-bar">
+          <span id="skills-count-label">Showing 71 of 71 local handlers</span>
+          <span class="legend-inline">
+            <span class="pill pill-safe">Browser-Safe</span>
+            <span class="pill pill-desktop">Desktop only</span>
+            <span class="pill pill-confirm">Confirm-gated</span>
+          </span>
+        </div>
+
+        <div id="skills-container" class="skills-categories"></div>
+      </div>
+    </section>
+
+    <!-- VOICE SHORTCUTS -->
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">config/shortcuts.json</div>
+          <h2>12 Voice Shortcuts</h2>
+          <p class="section-sub">
+            Inspired by Hey Spark, compact spoken triggers expand into structured, concise prompts. Click any shortcut to preview its simulated reply in the demo above — zero API tokens spent.
+          </p>
+        </div>
+
+        <div id="shortcuts-grid" class="shortcuts-grid"></div>
+      </div>
+    </section>
+
+    <!-- SAFETY MODEL -->
+    <section class="section section-alt" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Defense in Depth</div>
+          <h2>Safety &amp; Zero-Token Model</h2>
+          <p class="section-sub">
+            Built so routine voice automation stays fast and private locally while destructive operations fail closed by default.
+          </p>
+        </div>
+
+        <div class="safety-grid">
+          <article class="card safety-card">
+            <span class="pill pill-safe">0 Tokens</span>
+            <h3>Zero-Token Local-First Dispatch</h3>
+            <p>Timers, clocks, math, converters, notes, reminders, calendar, and local PC controls resolve deterministically before any cloud LLM is contacted — cutting latency and avoiding unnecessary API spend.</p>
+          </article>
+
+          <article class="card safety-card">
+            <span class="pill pill-confirm">Fail-Closed</span>
+            <h3>Spoken Yes/No Confirmation</h3>
+            <p><code>services/spoken_confirm.py</code> pauses before risky actions and asks aloud: <em>"&lt;Summary&gt;. Should I go ahead?"</em> Strict classification separates <code>yes</code>, <code>no</code>, and <code>unclear</code> (handling idioms like <code>"no problem"</code> and uncertain replies like <code>"maybe"</code>). Any unclear or failed transcript defaults to <strong>NO</strong>.</p>
+          </article>
+
+          <article class="card safety-card">
+            <span class="pill pill-desktop">Guardrailed</span>
+            <h3>Non-Destructive Default</h3>
+            <p>Runs with <code>ALLOW_DESTRUCTIVE=false</code> by default alongside explicit root allowlists and safety responder checks. Confirm-gated skills cover shutdown, restart, sleep, hibernate, empty Recycle Bin, clear temp files, kill process, delete file, clear notes, and clear calendar.</p>
+          </article>
+
+          <article class="card safety-card">
+            <span class="pill pill-amber">Web Boundary</span>
+            <h3>No Desktop Actions Exposed Online</h3>
+            <p>OS power, filesystem, process, clipboard, input automation, and network-probing handlers stay strictly on the local Windows desktop build. In this public web portfolio, they are never wired to a backend host and always report <strong>Desktop only</strong>.</p>
+          </article>
+        </div>
+
+        <div class="confirm-matrix">
+          <h3>Confirm-Gated Actions Protected by Fail-Closed Voice Confirmation</h3>
+          <ul class="tag-list">
+            <li>Shutdown / Restart / Sleep / Hibernate</li>
+            <li>Empty Recycle Bin</li>
+            <li>Empty Temp Files</li>
+            <li>Kill Process</li>
+            <li>Delete File</li>
+            <li>Clear Notes</li>
+            <li>Clear Calendar</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDIA PLACEHOLDERS -->
+    <section class="section" id="media">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Walkthrough Media</div>
+          <h2>Demo Video &amp; Desktop Screenshots</h2>
+          <p class="section-sub">
+            Embed-ready media slots reserved for real desktop recordings and verification captures — no placeholder stock footage or fabricated captures included.
+          </p>
+        </div>
+
+        <div class="media-layout">
+          <div class="media-slot media-video-slot" data-media-slot="demo-video">
+            <div class="media-slot-inner">
+              <div class="play-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z"/>
+                </svg>
+              </div>
+              <span class="pill pill-amber">Demo Video Placeholder · 16:9</span>
+              <h3>Saanvi Desktop Voice Walkthrough</h3>
+              <p>Drop in a recorded <code>&lt;video controls&gt;</code> MP4/WebM source or embed iframe here to showcase wake-word activation, zero-token skills, and fail-closed spoken confirmation.</p>
+              <code>&lt;!-- Replace [data-media-slot="demo-video"] with &lt;video&gt; or &lt;iframe&gt; --&gt;</code>
+            </div>
+          </div>
+
+          <div class="media-screenshots-grid">
+            <figure class="media-slot media-shot-slot" data-media-slot="screenshot-1">
+              <div class="media-slot-inner">
+                <span class="pill pill-safe">Screenshot Slot 01</span>
+                <h4>66/66 Live Feature Check Report</h4>
+                <p>Reserved for the generated HTML report from <code>scripts/run_oss_live_check.py</code>.</p>
+              </div>
+            </figure>
+
+            <figure class="media-slot media-shot-slot" data-media-slot="screenshot-2">
+              <div class="media-slot-inner">
+                <span class="pill pill-safe">Screenshot Slot 02</span>
+                <h4>Local Skills &amp; Timers Session</h4>
+                <p>Reserved for a live Windows terminal capture showing 0-token dispatch and spoken timers.</p>
+              </div>
+            </figure>
+
+            <figure class="media-slot media-shot-slot" data-media-slot="screenshot-3">
+              <div class="media-slot-inner">
+                <span class="pill pill-confirm">Screenshot Slot 03</span>
+                <h4>Fail-Closed Spoken Confirmation</h4>
+                <p>Reserved for a desktop capture demonstrating confirm-gated cancellation on destructive commands.</p>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WAS TESTED -->
+    <section class="section section-alt" id="testing">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Verification</div>
+          <h2>How It Was Tested</h2>
+          <p class="section-sub">
+            Verified across an automated non-destructive unit smoke suite and a live Saanvi-style phrase runner.
+          </p>
+        </div>
+
+        <div class="testing-grid">
+          <article class="card test-summary-card">
+            <div class="test-header">
+              <div>
+                <span class="pill pill-safe">Passing</span>
+                <h3>Unit Smoke Suite</h3>
+                <p class="mono-muted">test_oss_new_features.py</p>
+              </div>
+              <div class="score-badge">
+                <strong>11 / 11</strong>
+                <span>0 failures · 0 errors</span>
+              </div>
+            </div>
+            <ul id="unit-tests-list" class="check-list"></ul>
+          </article>
+
+          <article class="card test-summary-card">
+            <div class="test-header">
+              <div>
+                <span class="pill pill-safe">Verified Locally</span>
+                <h3>Live Saanvi-Style Phrase Runner</h3>
+                <p class="mono-muted">scripts/run_oss_live_check.py</p>
+              </div>
+              <div class="score-badge">
+                <strong>66 / 66</strong>
+                <span>phrases handled locally</span>
+              </div>
+            </div>
+            <p class="test-desc">
+              Exercises local skills end-to-end in a realistic Saanvi session without touching destructive OS operations or paid LLM endpoints:
+            </p>
+            <ul class="check-list">
+              <li>All 66 tested phrases resolved locally through deterministic handlers</li>
+              <li>Optional calendar and email actions can be skipped cleanly during unattended runs</li>
+              <li>Destructive confirmations are forced to decline to prove fail-closed cancellation</li>
+              <li>Generates an HTML verification report under <code>./logs/</code> alongside desktop proof</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN-SOURCE CREDITS -->
+    <section class="section" id="credits">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Open-Source Inspirations</div>
+          <h2>MIT-Licensed Credits</h2>
+          <p class="section-sub">
+            Saanvi builds on architectural patterns and capability ideas inspired by four MIT-licensed open-source voice assistants.
+          </p>
+        </div>
+
+        <div id="credits-grid" class="credits-grid"></div>
+      </div>
+    </section>
+
+    <!-- RUN IT YOURSELF WITH YOUR OWN API KEY -->
+    <section class="section section-alt" id="run-locally">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Self-Hosted Setup</div>
+          <h2>Run It Yourself with Your Own API Key</h2>
+          <p class="section-sub">
+            No API keys are bundled with Saanvi or this portfolio site. Configure your own provider key locally (or run local Ollama) with <code>ALLOW_DESTRUCTIVE=false</code> enabled by default.
+          </p>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-step card">
+            <div class="code-head">
+              <h3>1. Set Up Python 3.11+ Environment</h3>
+              <button type="button" class="copy-btn" data-copy-target="code-setup">Copy</button>
+            </div>
+            <pre><code id="code-setup"># Enter your local copy of the project directory
+cd saanvi-voice-assistant
+
+# Create and activate a Python 3.11+ virtual environment
+python -m venv .venv
+# Windows (PowerShell):
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+source .venv/bin/activate
+
+# Install dependencies &amp; create your local .env from template
+pip install -r requirements.txt
+cp env_template.txt .env</code></pre>
+          </div>
+
+          <div class="setup-step card">
+            <div class="code-head">
+              <h3>2. Add Your Own Provider Key in <code>.env</code></h3>
+              <button type="button" class="copy-btn" data-copy-target="code-env">Copy</button>
+            </div>
+            <pre><code id="code-env"># Pick a primary LLM provider: openai | groq | openrouter | gemini | ollama | custom
+LLM_PROVIDER=openai
+LLM_FALLBACK_PROVIDERS=groq,openrouter,gemini
+
+OPENAI_API_KEY=your_openai_api_key_here
+# Optional alternative / fallback providers:
+# GROQ_API_KEY=your_groq_api_key_here
+# OPENROUTER_API_KEY=your_openrouter_api_key_here
+# GEMINI_API_KEY=your_gemini_api_key_here
+# OLLAMA_ENABLED=true
+
+# Optional voice TTS (falls back cleanly to text if omitted)
+# ELEVENLABS_API_KEY=your_elevenlabs_api_key_here
+
+# Input mode: "voice" (microphone) or "text" (keyboard)
+INPUT_MODE=text
+ASSISTANT_NAME=Saanvi
+ALLOW_DESTRUCTIVE=false</code></pre>
+          </div>
+
+          <div class="setup-step card setup-step-wide">
+            <div class="code-head">
+              <h3>3. Launch Saanvi &amp; Run Local Verification</h3>
+              <button type="button" class="copy-btn" data-copy-target="code-run">Copy</button>
+            </div>
+            <pre><code id="code-run"># Start Saanvi
+python main.py
+
+# Run the non-destructive unit smoke test suite (11/11)
+python test_oss_new_features.py
+
+# Run the live local feature check (66/66 — writes HTML report to ./logs/)
+python scripts/run_oss_live_check.py</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Saanvi — Voice-First Desktop AI Copilot</strong>
+        <p>Portfolio showcase for the assistant built by Bhuvana Chandra. Static site with zero external API calls and zero bundled credentials.</p>
+      </div>
+      <a class="btn btn-ghost" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
