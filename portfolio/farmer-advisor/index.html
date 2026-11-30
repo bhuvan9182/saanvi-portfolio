@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Advisory Chatbot — Bilingual English &amp; Hindi RAG Application</title>
+  <meta name="description" content="Farmer Advisory Chatbot by Bhuvana Chandra Maradani: a local Java + LangChain4j bilingual (English & Hindi) RAG assistant grounded in 24 curated agricultural facts for Gemini 2.5 Flash.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="portfolio-backbar" role="region" aria-label="Portfolio navigation">
+    <div class="container portfolio-backbar-inner">
+      <a class="backbar-link" href="../">&larr; Back to Bhuvana Chandra Maradani&rsquo;s Portfolio</a>
+      <div class="backbar-siblings">
+        <span class="backbar-current">AI Project 2 of 2: Farmer Advisory Chatbot</span>
+        <a class="backbar-sibling-link" href="../saanvi/">Previous AI Project: Saanvi Voice Assistant &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Farmer Advisory Chatbot home">
+        <span class="brand-icon" aria-hidden="true">FA</span>
+        <span class="brand-text">
+          <strong>Farmer Advisory Chatbot</strong>
+          <small>Bilingual English &amp; Hindi RAG</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#demo">Live RAG Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#knowledge-base">24 Curated Facts</a>
+        <a href="#validation">Validation</a>
+        <a href="#run-locally" class="nav-cta">Run Locally</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero" id="overview">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Local Java RAG Application · Built by Bhuvana Chandra Maradani
+          </div>
+          <h1>
+            Grounded agricultural advice in <span class="accent-gradient">English &amp; &#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;</span>.
+          </h1>
+          <p class="hero-lead">
+            <strong>Farmer Advisory Chatbot</strong> is a local Java retrieval-augmented generation (RAG) application built with <strong>LangChain4j</strong> and <strong>Gemini 2.5 Flash</strong>. It retrieves verified context from <strong>24 curated agricultural facts</strong> before answering farmer questions and validates responses in both English and Hindi against those facts.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">Try Bilingual RAG Demo</a>
+            <a class="btn btn-secondary" href="#knowledge-base">Browse 24 Curated Facts</a>
+            <a class="btn btn-ghost" href="#run-locally">Run With Your Own Key</a>
+          </div>
+
+          <dl class="hero-stats" aria-label="Project metrics">
+            <div class="stat-card">
+              <dt>Knowledge Base</dt>
+              <dd>24</dd>
+              <span>Curated farming facts</span>
+            </div>
+            <div class="stat-card">
+              <dt>Languages</dt>
+              <dd>EN + HI</dd>
+              <span>English &amp; &#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940; validated</span>
+            </div>
+            <div class="stat-card">
+              <dt>RAG Stack</dt>
+              <dd>Java</dd>
+              <span>LangChain4j + Gemini 2.5</span>
+            </div>
+            <div class="stat-card">
+              <dt>Demo Cost</dt>
+              <dd>0 Tokens</dd>
+              <span>Client-side retrieval demo</span>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="preview-panel" aria-label="Sample bilingual RAG trace">
+          <div class="panel-header">
+            <span class="panel-title">farmer-advisor · langchain4j rag trace</span>
+            <span class="pill pill-emerald">Fact-Grounded</span>
+          </div>
+          <div class="preview-body">
+            <div class="trace-block">
+              <p class="trace-q">EN: &ldquo;When is the most critical irrigation stage for wheat?&rdquo;</p>
+              <p class="trace-route">Retrieve [F10, F02] &rarr; Grounded prompt &rarr; Verified answer</p>
+              <p class="trace-a">Crown Root Initiation (CRI) at 20&ndash;25 days after sowing is the most critical irrigation stage for wheat [F10].</p>
+            </div>
+            <div class="trace-block">
+              <p class="trace-q">&#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;: &ldquo;&#x0921;&#x094D;&#x0930;&#x093F;&#x092A; &#x0938;&#x093F;&#x0902;&#x091A;&#x093E;&#x0908; &#x0915;&#x0947; &#x0915;&#x094D;&#x092F;&#x093E; &#x092B;&#x093E;&#x092F;&#x0926;&#x0947; &#x0939;&#x0948;&#x0902;?&rdquo;</p>
+              <p class="trace-route">Retrieve [F09] &rarr; Bilingual fact-check &rarr; Hindi output</p>
+              <p class="trace-a">&#x0921;&#x094D;&#x0930;&#x093F;&#x092A; &#x0938;&#x093F;&#x0902;&#x091A;&#x093E;&#x0908; &#x0938;&#x0940;&#x0927;&#x0947; &#x091C;&#x0921;&#x093C;&#x094B;&#x0902; &#x0924;&#x0915; &#x092A;&#x093E;&#x0928;&#x0940; &#x092A;&#x0939;&#x0941;&#x0902;&#x091A;&#x093E;&#x0924;&#x0940; &#x0939;&#x0948;, &#x091C;&#x093F;&#x0938;&#x0938;&#x0947; 30&ndash;50% &#x092A;&#x093E;&#x0928;&#x0940; &#x0915;&#x0940; &#x092C;&#x091A;&#x0924; &#x0939;&#x094B;&#x0924;&#x0940; &#x0939;&#x0948; [F09]&#x0964;</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ZERO-TOKEN RAG DEMO -->
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Interactive Bilingual RAG Sandbox</div>
+          <h2>Test Grounded Retrieval in English &amp; Hindi</h2>
+          <p class="section-sub">
+            Ask a farming question in English or &#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;, check live farm weather via free Open-Meteo, or try an out-of-scope question to see the grounding guardrail abstain.
+          </p>
+        </div>
+
+        <div class="demo-banner">
+          <strong>Live Zero-Token Browser Demo:</strong> No Gemini API key or paid LLM tokens are used here. Queries run real client-side retrieval across all <strong>24 curated bilingual agricultural facts</strong> (plus live zero-key <strong>Open-Meteo</strong> field weather lookups). On the local Java build, LangChain4j retrieves the same context chunks and sends them to <strong>Gemini 2.5 Flash</strong> with strict bilingual fact-grounding.
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-controls-top">
+            <span class="pill pill-emerald">24 Curated Facts Indexed · 0 Tokens</span>
+            <div class="lang-switch" role="group" aria-label="Response language">
+              <button type="button" class="lang-btn is-active" data-lang="auto">Auto-detect</button>
+              <button type="button" class="lang-btn" data-lang="en">English</button>
+              <button type="button" class="lang-btn" data-lang="hi">&#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940; (Hindi)</button>
+            </div>
+          </div>
+
+          <form class="demo-form" id="demo-form">
+            <label class="sr-only" for="demo-input">Ask a farming question in English or Hindi</label>
+            <input
+              id="demo-input"
+              class="demo-input"
+              type="text"
+              placeholder='Ask in English or हिन्दी — e.g., "When to sow wheat?", "ड्रिप सिंचाई", or "weather in Hyderabad"'
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary">Ask Advisor</button>
+            <button type="button" class="btn btn-ghost" id="demo-reset">Reset</button>
+          </form>
+
+          <div class="chip-row" id="sample-chips" aria-label="Sample questions"></div>
+
+          <div class="demo-log" id="demo-log" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">System Design</div>
+          <h2>Java + LangChain4j Bilingual RAG Pipeline</h2>
+          <p class="section-sub">
+            Designed so every answer is grounded in curated agricultural facts before reaching the farmer, keeping guidance accurate in both English and Hindi.
+          </p>
+        </div>
+
+        <ol class="pipeline-grid" aria-label="Five-stage RAG pipeline">
+          <li class="pipeline-step">
+            <span class="step-num">01</span>
+            <h3>Bilingual Input Handling</h3>
+            <p>Accepts farmer queries in English or Devanagari Hindi and normalizes terms for consistent retrieval.</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-num">02</span>
+            <h3>Curated Fact Ingestion</h3>
+            <p>Loads and indexes <strong>24 curated agricultural facts</strong> into LangChain4j&rsquo;s local in-memory store.</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-num">03</span>
+            <h3>LangChain4j Retriever</h3>
+            <p>Retrieves the highest-scoring fact chunks above a relevance threshold; rejects unrelated queries.</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-num">04</span>
+            <h3>Gemini 2.5 Flash Synthesis</h3>
+            <p>Generates concise, farmer-friendly responses strictly constrained to the retrieved agricultural facts.</p>
+          </li>
+          <li class="pipeline-step">
+            <span class="step-num">05</span>
+            <h3>Bilingual Fact Validation</h3>
+            <p>Validates both English and Hindi answers against the 24 source facts to eliminate unsupported claims.</p>
+          </li>
+        </ol>
+
+        <div class="stack-grid">
+          <article class="card">
+            <span class="pill pill-emerald">Core Runtime</span>
+            <h3>Local Java Application</h3>
+            <p>Runs locally in Java without requiring external database servers, using clean modular services for document ingestion, retrieval, prompt orchestration, and bilingual output handling.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-amber">RAG Framework</span>
+            <h3>LangChain4j Retrieval Pipeline</h3>
+            <p>Uses LangChain4j abstractions for embedding/content retrieval and context injection so retrieved agricultural facts are explicitly attached to every Gemini 2.5 Flash request.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-sky">Language Model</span>
+            <h3>Gemini 2.5 Flash</h3>
+            <p>Selected for fast, low-latency multilingual synthesis across English and Hindi while strictly following system instructions to stay grounded in retrieved context.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-emerald">Quality Assurance</span>
+            <h3>English &amp; Hindi Fact Validation</h3>
+            <p>Every response pathway was tested in both English and Hindi against the 24 curated agricultural facts to confirm factual alignment, safe abstention, and clear farmer guidance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24 CURATED FACTS -->
+    <section class="section section-alt" id="knowledge-base">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Curated Knowledge Base</div>
+          <h2>24 Curated Bilingual Agricultural Facts</h2>
+          <p class="section-sub">
+            Representative 24-fact bilingual knowledge base powering the interactive browser RAG demo above. Filter by category, search in English or Hindi, or click any card to test retrieval live.
+          </p>
+        </div>
+
+        <div class="facts-toolbar">
+          <div class="filter-bar" id="facts-filter-bar" role="group" aria-label="Filter facts by category"></div>
+          <div>
+            <label class="sr-only" for="facts-search">Search agricultural facts</label>
+            <input
+              id="facts-search"
+              type="search"
+              class="search-input"
+              placeholder="Search crop, soil, drip, गेहूँ..."
+            >
+          </div>
+        </div>
+
+        <div class="facts-count" id="facts-count"></div>
+        <div class="facts-grid" id="facts-grid"></div>
+      </div>
+    </section>
+
+    <!-- VALIDATION -->
+    <section class="section" id="validation">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Trust &amp; Grounding</div>
+          <h2>How Hallucination Prevention Works</h2>
+        </div>
+
+        <div class="stack-grid">
+          <article class="card">
+            <span class="pill pill-emerald">Grounded Context Only</span>
+            <h3>Strict Source Anchoring</h3>
+            <p>Agricultural advice carries real livelihood impact. By anchoring prompts strictly to the 24 curated facts, the chatbot avoids inventing unverified chemical dosages or planting dates.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-rose">Fail-Closed Abstention</span>
+            <h3>Out-of-Scope Rejection</h3>
+            <p>When a query falls outside the indexed agricultural knowledge base (such as financial markets or unrelated trivia), retrieval scores drop below threshold and the system safely declines.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-amber">Bilingual Parity</span>
+            <h3>English &harr; Hindi Validation</h3>
+            <p>Matched test prompts were validated across both English and Hindi to ensure crop seasons, moisture limits, irrigation stages, and IPM guidance stay consistent regardless of language.</p>
+          </article>
+
+          <article class="card">
+            <span class="pill pill-sky">Zero-Secret Portfolio</span>
+            <h3>No Bundled API Keys</h3>
+            <p>This web showcase uses zero bundled credentials and spends zero Gemini tokens. Live weather lookups use the free, keyless Open-Meteo API directly from your browser.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUN LOCALLY -->
+    <section class="section section-alt" id="run-locally">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Self-Hosted Local Setup</div>
+          <h2>Run the Java + LangChain4j App Locally</h2>
+          <p class="section-sub">
+            No API keys are bundled in this portfolio. Supply your own Gemini API key locally to run full Gemini 2.5 Flash generation through LangChain4j.
+          </p>
+        </div>
+
+        <div class="setup-grid">
+          <div class="card">
+            <div class="code-head">
+              <h3>1. Configure Environment Variable</h3>
+              <button type="button" class="copy-btn" data-copy-target="code-env">Copy</button>
+            </div>
+            <pre><code id="code-env"># Linux / macOS
+export GEMINI_API_KEY="your_gemini_api_key_here"
+
+# Windows PowerShell
+$env:GEMINI_API_KEY="your_gemini_api_key_here"</code></pre>
+          </div>
+
+          <div class="card">
+            <div class="code-head">
+              <h3>2. Build &amp; Run With Maven (Java 17+)</h3>
+              <button type="button" class="copy-btn" data-copy-target="code-run">Copy</button>
+            </div>
+            <pre><code id="code-run"># Verify Java &amp; Maven
+java -version
+mvn -version
+
+# Compile and run the local bilingual RAG chatbot
+mvn clean compile exec:java</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Farmer Advisory Chatbot &mdash; Bilingual English &amp; Hindi RAG</strong>
+        <p>Built by Bhuvana Chandra Maradani with Java, LangChain4j, and Gemini 2.5 Flash. Browser demo uses 0 LLM tokens.</p>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-secondary" href="../">&larr; Bhuvana&rsquo;s Portfolio</a>
+        <a class="btn btn-ghost" href="../saanvi/">Saanvi Portfolio</a>
+        <a class="btn btn-ghost" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
