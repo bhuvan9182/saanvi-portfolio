@@ -43,7 +43,7 @@
         <a href="#shortcuts">Shortcuts</a>
         <a href="#safety">Safety</a>
         <a href="#testing">Testing</a>
-        <a href="#credits">Credits</a>
+        <a href="#public-apis">Free APIs</a>
         <a href="#run-locally" class="nav-cta">Run Locally</a>
       </nav>
     </div>
@@ -153,13 +153,15 @@
         </div>
 
         <div class="sim-banner" role="note">
-          <span class="pill pill-amber">Simulated Demo</span>
-          <p>
-            <strong>100% browser-only simulation:</strong> replies come from a local scripted table with zero paid API calls, zero API keys, and zero access to your computer. Any destructive or OS-level command (shutdown, delete, screenshot, typing, processes, files) is explicitly flagged <strong>Desktop only</strong> and never executes.
-          </p>
-          <p>
-            <strong>Demo note:</strong> this is only a demo of Saanvi. The full desktop assistant does far more than what this page can show.
-          </p>
+          <span class="pill pill-amber">Live Zero-Token Demo</span>
+          <div class="sim-banner-body">
+            <p>
+              <strong>Zero LLM tokens, zero paid API keys, zero backend:</strong> timers, clocks, math, converters, passwords, UUIDs, notes, and reminders run locally in your browser, while live news, tech stories, weather, Wikipedia lookups, and currency rates use free, no-key public APIs directly from your browser (with offline fallback). Any destructive or OS-level command (shutdown, delete, screenshot, typing, processes, files) is explicitly flagged <strong>Desktop only</strong> and never executes.
+            </p>
+            <p>
+              <strong>Demo note:</strong> this is only a browser demo of Saanvi — it does not invoke any LLM brain or paid tokens. The full Windows desktop assistant does far more than what this page can show.
+            </p>
+          </div>
         </div>
 
         <div class="demo-shell">
@@ -169,7 +171,7 @@
               <input
                 id="demo-input"
                 type="text"
-                placeholder='Try "set a tea timer for 1 minute", "what time is it", or "shutdown the computer"'
+                placeholder='Try "today news", "weather in Austin", "wikipedia Alan Turing", "100 usd to inr", or "shutdown the computer"'
                 maxlength="180"
                 required
               >
@@ -502,10 +504,10 @@
     <section class="section" id="public-apis">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Free Public APIs</div>
-          <h2>No-Key Services Saanvi Can Use</h2>
+          <div class="section-kicker">Free Public APIs · Live in Demo</div>
+          <h2>No-Key Services Powered Live at 0 Tokens</h2>
           <p class="section-sub">
-            These public services need no API key and cost zero LLM tokens. They are listed for reference; the browser demo above does not call them yet. This is only a demo, and Saanvi can do far more on your PC.
+            These five public services need no API key, spend zero LLM tokens, and never touch Saanvi's LLM brain. They work live right in the browser demo above (with automatic fallback if a service is unavailable). This is only a demo — the desktop Saanvi assistant can do far more on your PC.
           </p>
         </div>
 
@@ -513,46 +515,51 @@
           <article class="credit-card">
             <div class="credit-top">
               <h3>Wikipedia REST</h3>
-              <span class="pill pill-safe">No Key</span>
+              <span class="pill pill-safe">Live · No Key</span>
             </div>
             <a class="credit-repo" href="https://en.wikipedia.org/api/rest_v1/" target="_blank" rel="noopener noreferrer">en.wikipedia.org/api/rest_v1</a>
-            <p>Page summaries for knowledge questions, such as "wikipedia Alan Turing".</p>
+            <p>Live encyclopedia summaries for questions like <code>wikipedia Alan Turing</code>, <code>who is Ada Lovelace</code>, or <code>what is quantum computing</code>.</p>
+            <button type="button" class="phrase-trigger" data-demo-phrase="wikipedia Alan Turing">Try: "wikipedia Alan Turing"</button>
           </article>
 
           <article class="credit-card">
             <div class="credit-top">
               <h3>Open-Meteo</h3>
-              <span class="pill pill-safe">No Key</span>
+              <span class="pill pill-safe">Live · No Key</span>
             </div>
             <a class="credit-repo" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">open-meteo.com</a>
-            <p>Forecasts and geocoding for weather questions, such as "weather in Austin".</p>
+            <p>Live geocoding and current weather (temperature, conditions, humidity, wind) for queries like <code>weather in Austin</code> or <code>weather in Hyderabad</code>.</p>
+            <button type="button" class="phrase-trigger" data-demo-phrase="weather in Austin">Try: "weather in Austin"</button>
           </article>
 
           <article class="credit-card">
             <div class="credit-top">
               <h3>Hacker News API</h3>
-              <span class="pill pill-safe">No Key</span>
+              <span class="pill pill-safe">Live · No Key</span>
             </div>
             <a class="credit-repo" href="https://github.com/HackerNews/API" target="_blank" rel="noopener noreferrer">github.com/HackerNews/API</a>
-            <p>Top stories and tech headlines for a quick news briefing.</p>
+            <p>Live top 5 tech stories and scores for queries like <code>tech news</code> or <code>hacker news</code>.</p>
+            <button type="button" class="phrase-trigger" data-demo-phrase="tech news">Try: "tech news"</button>
           </article>
 
           <article class="credit-card">
             <div class="credit-top">
               <h3>NYT RSS Feeds</h3>
-              <span class="pill pill-safe">No Key</span>
+              <span class="pill pill-safe">Live · No Key</span>
             </div>
             <a class="credit-repo" href="https://developer.nytimes.com/docs/rss" target="_blank" rel="noopener noreferrer">rss.nytimes.com</a>
-            <p>Public RSS headlines, used by Saanvi's news skill on desktop.</p>
+            <p>Live top 5 world &amp; front-page headlines parsed directly in your browser for <code>today news</code> or <code>news headlines</code>.</p>
+            <button type="button" class="phrase-trigger" data-demo-phrase="today news">Try: "today news"</button>
           </article>
 
           <article class="credit-card">
             <div class="credit-top">
               <h3>Frankfurter</h3>
-              <span class="pill pill-safe">No Key</span>
+              <span class="pill pill-safe">Live · No Key</span>
             </div>
             <a class="credit-repo" href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">frankfurter.dev</a>
-            <p>Daily exchange rates for currency conversion, such as "100 usd to eur".</p>
+            <p>Live ECB reference exchange rates for currency conversions like <code>100 usd to eur</code> or <code>50 usd to inr</code>.</p>
+            <button type="button" class="phrase-trigger" data-demo-phrase="100 usd to inr">Try: "100 usd to inr"</button>
           </article>
         </div>
       </div>
@@ -638,7 +645,7 @@ python scripts/run_oss_live_check.py</code></pre>
     <div class="container footer-inner">
       <div>
         <strong>Saanvi — Voice-First Desktop AI Copilot</strong>
-        <p>Portfolio showcase for the assistant built by Bhuvana Chandra. Static site with zero external API calls and zero bundled credentials.</p>
+        <p>Portfolio showcase for the assistant built by Bhuvana Chandra. Static demo with zero paid API keys, zero LLM tokens, and zero bundled credentials.</p>
       </div>
       <a class="btn btn-ghost" href="#top">Back to top</a>
     </div>

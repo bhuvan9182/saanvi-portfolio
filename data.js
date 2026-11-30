@@ -283,15 +283,16 @@ window.SAANVI_DATA = {
   ],
 
   demoPresets: [
+    { label: "today news", kind: "safe" },
+    { label: "tech news", kind: "safe" },
+    { label: "weather in Austin", kind: "safe" },
+    { label: "wikipedia Alan Turing", kind: "safe" },
+    { label: "100 usd to inr", kind: "safe" },
     { label: "set a tea timer for 1 minute", kind: "safe" },
-    { label: "what time is it", kind: "safe" },
     { label: "calculate 25 percent of 80", kind: "safe" },
-    { label: "convert 10 km to miles", kind: "safe" },
+    { label: "generate password 16", kind: "safe" },
     { label: "good morning", kind: "shortcut" },
-    { label: "list skills", kind: "safe" },
     { label: "shutdown the computer", kind: "desktop" },
-    { label: "delete file temp.txt", kind: "desktop" },
-    { label: "take a screenshot", kind: "desktop" },
-    { label: "type 'hello world'", kind: "desktop" }
+    { label: "take a screenshot", kind: "desktop" }
   ]
 };
