@@ -4,11 +4,13 @@ A standalone, static, responsive single-page portfolio showcasing **Saanvi**, a 
 
 Saanvi executes **71 zero-token local skill handlers**, spoken timers, compound commands, and **12 Hey Spark–inspired voice shortcuts**, reserving cloud or local LLMs for complex reasoning, research, and natural conversation. *(Stock and crypto handlers were intentionally removed and verified absent in regression tests.)*
 
-## Simulated Browser Demo Note
+## Interactive Browser Demo Note
 
-- The interactive command box runs **100% locally in the browser** using a scripted response table.
-- **Zero paid API calls, zero API keys, and zero external network requests** are made by this site.
+- The interactive command box runs with **zero paid API keys, zero LLM tokens, and zero backend calls**.
+- Local utilities (timers, clocks, timezones, moon phase, stopwatch, math, unit conversions, secure passwords, UUIDs, Base64, word count, and in-session notes/reminders/calendar) execute directly in the browser.
+- Live knowledge, weather, news, and currency queries call free, no-key public APIs directly from the browser (**Wikipedia REST**, **Open-Meteo**, **NYT RSS**, **Hacker News API**, and **Frankfurter**) with graceful offline fallbacks.
 - Any destructive or OS-level action (`shutdown`, `delete`, `screenshot`, `typing`, hotkeys, processes, file operations, and network probes) is explicitly badged **Desktop only** and never executes in the browser.
+- This site is a demo of Saanvi — the full Windows desktop assistant does far more than a static browser page can show.
 
 ## What Is Included
 
