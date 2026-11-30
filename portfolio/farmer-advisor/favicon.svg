@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Farmer Advisory Chatbot">
+  <defs>
+    <linearGradient id="fa-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#07130f" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#fa-grad)" stroke-width="2.5" />
+  <path d="M18 44 C20 26, 33 18, 48 16 C46 32, 37 44, 18 44 Z" fill="url(#fa-grad)" opacity="0.92" />
+  <path d="M18 44 L40 24" stroke="#07130f" stroke-width="3" stroke-linecap="round" />
+</svg>
