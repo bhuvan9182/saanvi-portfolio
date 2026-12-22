@@ -167,7 +167,7 @@ window.SAANVI_DATA = {
       name: "Sitrep",
       triggers: ["sitrep", "status report", "what is my status", "give me a sitrep"],
       expansion: "Two-sentence situation report of active capabilities (apps, files, web, notes, research, skills) and next prompt.",
-      scriptedReply: "All 71 local skill handlers, spoken timers, and 12 voice shortcuts are online with zero-token dispatch ready for routine commands. What would you like to tackle next?"
+      scriptedReply: "All 71 local skill handlers, spoken timers, and 12 voice shortcuts are available in this demo. Shortcuts expand into prompts. What would you like to tackle next?"
     },
     {
       num: 3,

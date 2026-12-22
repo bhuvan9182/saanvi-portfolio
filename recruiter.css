@@ -1,0 +1,335 @@
+.recruiter-page {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(56, 189, 248, 0.12), transparent 55%),
+    radial-gradient(900px 420px at 90% 0%, rgba(251, 191, 36, 0.1), transparent 50%),
+    var(--bg);
+}
+
+.recruiter-page .brand-monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbbf24, #38bdf8);
+  color: #0b1120;
+  font-weight: 800;
+}
+
+.recruiter-hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.hero-role {
+  margin: 0 0 14px;
+  color: var(--sky);
+  font-weight: 650;
+}
+
+.snapshot-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 18px;
+}
+
+.snapshot-list div {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.snapshot-list div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.snapshot-list dt {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.snapshot-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.filter-btn.is-active,
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  border-color: var(--sky);
+  background: var(--sky-dim);
+}
+
+.projects-grid,
+.evidence-grid,
+.skills-grid,
+.edu-grid,
+.github-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.projects-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.evidence-grid,
+.edu-grid,
+.github-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.evidence-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card,
+.card,
+.contact-box,
+.arch-figure,
+.github-stats {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.project-card-top,
+.tag-row,
+.project-actions,
+.hero-actions,
+.contact-actions,
+.exp-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-card h3,
+.card h3 {
+  margin: 12px 0 6px;
+}
+
+.project-subtitle,
+.exp-company,
+.github-status,
+.arch-figure figcaption,
+.section-sub,
+.hero-lead,
+.project-card p,
+.card p {
+  color: var(--text-soft);
+}
+
+.project-bullets,
+.exp-list {
+  padding-left: 18px;
+  color: var(--text-soft);
+}
+
+.tech-tag,
+.skill-chip {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.btn-emerald {
+  background: var(--emerald);
+  color: #052e1c;
+}
+
+.arch-figure {
+  margin: 0;
+}
+
+.arch-scroll {
+  overflow-x: auto;
+}
+
+.arch-svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.arch-node {
+  fill: #16223b;
+  stroke: #38bdf8;
+  stroke-width: 1.5;
+}
+
+.arch-local {
+  stroke: #34d399;
+}
+
+.arch-upgrade {
+  stroke: #fbbf24;
+}
+
+.arch-svg text {
+  fill: #f1f5f9;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.arch-svg .arch-sub {
+  fill: #94a3b8;
+  font-size: 12px;
+}
+
+.arch-line {
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 2;
+}
+
+.arch-text {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--text-soft);
+}
+
+.timeline {
+  display: grid;
+  gap: 16px;
+}
+
+.exp-header {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.exp-dates {
+  color: var(--amber);
+  font-weight: 650;
+}
+
+.recruiter-edu {
+  margin-top: 16px;
+}
+
+.skill-card h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skill-count {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.github-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.github-metric {
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.github-metric strong {
+  display: block;
+  font-size: 1.4rem;
+}
+
+.repo-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repo-list a {
+  color: var(--sky);
+}
+
+.contact-box {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.site-footer a,
+.section a {
+  color: var(--sky);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+  .projects-grid,
+  .evidence-grid,
+  .github-metrics,
+  .contact-box,
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .edu-grid,
+  .github-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-nav {
+    display: none;
+    background: #080d18;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .arch-svg {
+    min-width: 720px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

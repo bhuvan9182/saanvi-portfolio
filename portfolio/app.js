@@ -18,8 +18,8 @@
         "Retrieval-augmented generation (RAG)",
         "LLM APIs",
         "LLM tool calling",
-        "LangChain",
         "LangChain4j",
+        "LangChain, Saanvi upgrade PR",
         "Gemini API",
         "Whisper",
         "Optical character recognition (OCR)",
@@ -51,7 +51,7 @@
         "Version control (Git)",
         "CI/CD",
         "Prometheus",
-        "Grafana",
+        "Grafana, Saanvi upgrade PR",
         "Authentication",
         "Secure application design"
       ]
