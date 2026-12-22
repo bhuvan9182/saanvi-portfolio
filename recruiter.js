@@ -12,7 +12,7 @@
         "LLM APIs",
         "LLM tool calling",
         "LangChain4j",
-        "LangChain, Saanvi upgrade PR",
+        "LangChain structured tool calling",
         "Gemini API",
         "Whisper auto language detection"
       ]
@@ -25,7 +25,7 @@
     {
       id: "cloud-security",
       label: "Cloud and observability",
-      items: ["AWS", "Git", "CI/CD", "Prometheus", "Grafana, Saanvi upgrade PR"]
+      items: ["AWS", "Git", "CI/CD", "Prometheus", "Grafana"]
     },
     {
       id: "testing",

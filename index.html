@@ -54,41 +54,47 @@
         <div>
           <p class="eyebrow">
             <span class="status-dot" aria-hidden="true"></span>
-            Recruiter portfolio · United States
+            Available Summer 2027
           </p>
           <h1>Bhuvana Chandra Maradani</h1>
-          <p class="hero-role">Applied AI, voice assistants, and production software engineering</p>
+          <p class="hero-role">AI &amp; Software Engineer</p>
           <p class="hero-lead">
-            Builds a local-first Windows voice assistant and a bilingual agricultural chatbot showcase.
-            Production work covers REST API debugging, SQL investigation, and regression testing.
+            Production software engineering, applied AI, and a live Saanvi demo.
           </p>
+          <ul class="hero-skills" aria-label="Top skills">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>REST APIs</li>
+            <li>pytest</li>
+            <li>RAG</li>
+          </ul>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">View projects</a>
-            <a class="btn btn-secondary" href="#demo">Try the Saanvi demo</a>
-            <a class="btn btn-ghost" href="mailto:bhuvan3246@gmail.com">Email</a>
+            <a class="btn btn-primary" href="#experience">Resume</a>
+            <a class="btn btn-secondary" href="#projects">Portfolio</a>
+            <a class="btn btn-ghost" href="#contact">Contact</a>
           </div>
         </div>
-        <aside class="hero-panel" aria-label="Portfolio snapshot">
+        <aside class="hero-panel" aria-label="Proof points">
           <div class="panel-header">
-            <span class="panel-title">recruiter snapshot</span>
-            <span class="pill pill-safe">Verified claims only</span>
+            <span class="panel-title">proof</span>
+            <span class="pill pill-safe">Verified</span>
           </div>
           <dl class="snapshot-list">
             <div>
-              <dt>Saanvi replies</dt>
-              <dd>English, Telugu, Hindi, Tamil</dd>
+              <dt>Availability</dt>
+              <dd>Summer 2027</dd>
             </div>
             <div>
-              <dt>Whisper</dt>
-              <dd>Auto language detection</dd>
-            </div>
-            <div>
-              <dt>Upgrade pytest</dt>
+              <dt>Saanvi tests</dt>
               <dd>59 passed, 0 failed</dd>
             </div>
             <div>
-              <dt>GitHub Actions</dt>
-              <dd>ci / pytest succeeded</dd>
+              <dt>Live demo</dt>
+              <dd><a href="#demo">Try Saanvi in the browser</a></dd>
+            </div>
+            <div>
+              <dt>Private main</dt>
+              <dd>LangChain tools, Prometheus, Grafana</dd>
             </div>
           </dl>
         </aside>
@@ -100,7 +106,7 @@
         <div class="section-head">
           <div class="section-kicker">Projects</div>
           <h2>Selected work</h2>
-          <p class="section-sub">Filter the cards. Each description uses only claims that could be supported from the current portfolio pages or the verified Saanvi upgrade facts.</p>
+          <p class="section-sub">Three projects. Saanvi claims below are implemented and verified on private main.</p>
         </div>
 
         <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects">
@@ -114,26 +120,26 @@
           <article class="project-card" data-tags="voice">
             <div class="project-card-top">
               <span class="pill pill-amber">Saanvi</span>
-              <span class="pill pill-sky">Open upgrade PR</span>
+              <span class="pill pill-sky">59 tests passed</span>
             </div>
             <h3>Saanvi</h3>
             <p class="project-subtitle">Local-first Windows voice assistant</p>
             <p>
-              Saanvi is a Windows desktop voice assistant. On the open upgrade pull request, replies switch among English, Telugu, Hindi, and Tamil.
+              Saanvi is a Windows desktop voice assistant. Replies switch among English, Telugu, Hindi, and Tamil.
               Whisper uses auto language detection, with Google speech recognition as fallback. The browser demo on this page is typed, uses no paid API keys, and marks desktop actions as desktop only.
             </p>
             <ul class="project-bullets">
-              <li>Upgrade tests passed for LangChain tool calling, Pydantic schemas, fail-closed confirmation, PII redaction, and memory.</li>
-              <li>Playwright, WhatsApp, and system tools were tested with mocks. Prometheus endpoint, Grafana config, and docker-compose tests passed.</li>
-              <li><code>ALLOW_DESTRUCTIVE</code> defaults to false on the upgrade branch. These upgrade features are not on the private base branch, and the pull request is not merged.</li>
+              <li>LangChain structured tool calling, Prometheus, and Grafana are implemented and verified on private main.</li>
+              <li>59 tests passed, 0 failed. Pydantic schemas, fail-closed confirmation, PII redaction, and memory tests passed.</li>
+              <li><code>ALLOW_DESTRUCTIVE</code> defaults to false. Saanvi source is not published here.</li>
             </ul>
             <div class="tag-row" aria-label="Saanvi technologies">
               <span class="tech-tag">Python</span>
               <span class="tech-tag">Whisper auto language</span>
               <span class="tech-tag">Google STT fallback</span>
               <span class="tech-tag">Reply languages EN / TE / HI / TA</span>
-              <span class="tech-tag">LangChain on upgrade PR</span>
-              <span class="tech-tag">Grafana on upgrade PR</span>
+              <span class="tech-tag">LangChain tool calling</span>
+              <span class="tech-tag">Prometheus and Grafana</span>
             </div>
             <div class="project-actions">
               <a class="btn btn-primary" href="#demo">Open live demo</a>
@@ -239,7 +245,7 @@
           <div class="section-kicker">Architecture</div>
           <h2>Saanvi turn path</h2>
           <p class="section-sub">
-            Diagram of the tested upgrade path. LangChain tools, Prometheus, and Grafana appear on the open upgrade pull request, which is not merged.
+            LangChain structured tool calling, Prometheus, and Grafana are implemented and verified on private main.
           </p>
         </div>
 
@@ -247,7 +253,7 @@
           <div class="arch-scroll">
           <svg class="arch-svg" viewBox="0 0 960 520" role="img" aria-labelledby="arch-title arch-desc">
             <title id="arch-title">Saanvi architecture diagram</title>
-            <desc id="arch-desc">A command enters through Whisper with auto language detection, or Google speech fallback, or typed input. Replies switch among English, Telugu, Hindi, and Tamil. On the open upgrade pull request, LangChain tool calling, fail-closed confirmation, memory, Prometheus, and Grafana are included.</desc>
+            <desc id="arch-desc">A command enters through Whisper with auto language detection, or Google speech fallback, or typed input. Replies switch among English, Telugu, Hindi, and Tamil. LangChain structured tool calling, fail-closed confirmation, memory, Prometheus, and Grafana are included.</desc>
             <rect x="20" y="24" width="180" height="64" rx="12" class="arch-node"></rect>
             <text x="110" y="52" text-anchor="middle">Input</text>
             <text x="110" y="72" text-anchor="middle" class="arch-sub">Voice or typed</text>
@@ -282,7 +288,7 @@
 
             <rect x="800" y="160" width="140" height="70" rx="12" class="arch-node arch-upgrade"></rect>
             <text x="870" y="188" text-anchor="middle">LangChain tools</text>
-            <text x="870" y="208" text-anchor="middle" class="arch-sub">Upgrade PR only</text>
+            <text x="870" y="208" text-anchor="middle" class="arch-sub">Structured tool calling</text>
 
             <rect x="80" y="320" width="220" height="70" rx="12" class="arch-node"></rect>
             <text x="190" y="350" text-anchor="middle">Spoken confirmation</text>
@@ -294,7 +300,7 @@
 
             <rect x="640" y="320" width="240" height="70" rx="12" class="arch-node arch-upgrade"></rect>
             <text x="760" y="348" text-anchor="middle">Prometheus and Grafana</text>
-            <text x="760" y="368" text-anchor="middle" class="arch-sub">Grafana on upgrade PR</text>
+            <text x="760" y="368" text-anchor="middle" class="arch-sub">Verified on private main</text>
 
             <rect x="250" y="440" width="460" height="56" rx="12" class="arch-node"></rect>
             <text x="480" y="474" text-anchor="middle">Browser demo on this site is typed and does not run the desktop assistant</text>
@@ -314,13 +320,13 @@
           </div>
           <figcaption>
             Local skills and timers are checked before shortcuts and the LLM. Shortcuts expand into prompts, so they are not zero-token.
-            Grafana dashboards and LangChain tool-calling are part of the open upgrade pull request, not the private base branch.
+            LangChain structured tool calling, Prometheus, and Grafana are implemented and verified on private main.
           </figcaption>
           <ol class="arch-text">
             <li>Input arrives as voice or typed text. Whisper uses auto language detection, with Google speech recognition as fallback.</li>
             <li>Wake matching and the attention window run next.</li>
             <li>Spoken timers and local skills run before voice shortcuts and the LLM router.</li>
-            <li>On the open upgrade pull request, LangChain tools, fail-closed confirmation, memory, Prometheus, and Grafana are included. Replies switch among English, Telugu, Hindi, and Tamil.</li>
+            <li>LangChain structured tool calling, fail-closed confirmation, memory, Prometheus, and Grafana are included. Replies switch among English, Telugu, Hindi, and Tamil.</li>
             <li>The browser demo on this site is typed and does not run the desktop assistant.</li>
           </ol>
         </figure>
@@ -338,12 +344,12 @@
           <article class="card">
             <span class="pill pill-safe">Local pytest</span>
             <h3>59 passed, 0 failed</h3>
-            <p>Recorded upgrade result: <code>python -m pytest -q</code> reported 59 passed and 0 failed. Mocks were used, and no real API keys were set.</p>
+            <p><code>python -m pytest -q</code> reported 59 passed and 0 failed. This result is implemented and verified on private main. Mocks were used, and no real API keys were set.</p>
           </article>
           <article class="card">
             <span class="pill pill-safe">GitHub Actions</span>
             <h3>ci / pytest succeeded</h3>
-            <p>GitHub CI pytest succeeded on the open upgrade pull request after the 59-test run.</p>
+            <p>GitHub CI pytest succeeded after the 59-test run on private main.</p>
           </article>
           <article class="card">
             <span class="pill pill-amber">Not claimed</span>
@@ -359,7 +365,7 @@
         <div class="section-head">
           <div class="section-kicker">Skills</div>
           <h2>Technical stack</h2>
-          <p class="section-sub">Taken from the current personal portfolio skill list. LangChain and Grafana are qualified as upgrade-PR work when they refer to Saanvi.</p>
+          <p class="section-sub">Top skills for a recruiter scan: Python, SQL, REST APIs, pytest, and RAG.</p>
         </div>
         <div class="filter-bar" id="skill-filter-bar" role="group" aria-label="Filter skills by category"></div>
         <div class="skills-grid" id="skills-grid"></div>
@@ -377,27 +383,34 @@
             <div class="exp-header">
               <div>
                 <h3>Software Engineer</h3>
-                <div class="exp-company">Techvy Corp</div>
+                <div class="exp-company">Citi Bank</div>
+                <div class="exp-location">New York City, USA</div>
               </div>
-              <span class="exp-dates">Sep 2025 – Aug 2026</span>
+              <span class="exp-dates">Sep 2025-Aug 2026</span>
             </div>
             <ul class="exp-list">
-              <li>Reproduced production defects, reviewed logs, traced REST API requests, and queried SQL records to identify data quality and application processing issues.</li>
-              <li>Implemented roughly 2–4 feature or API changes per cycle. Ran application and API regression tests, confirmed backend record accuracy with SQL, and verified fixes before closing tickets.</li>
-              <li>Handled 6–10 technical tickets per month on a 5–6 person team. Communicated issue status and identified recurring workflows that could be automated.</li>
+              <li>Reproduced production defects and reviewed application logs to isolate software and data-processing issues, improving root-cause analysis for backend services.</li>
+              <li>Traced REST API requests and queried SQL records to identify inconsistencies in backend data and application behavior across distributed workflows.</li>
+              <li>Implemented approximately 2-4 feature or API changes per development cycle, following structured development and validation practices.</li>
+              <li>Ran application and API regression tests, verified backend records, and confirmed fixes before closing tickets, reducing regression risk in releases.</li>
+              <li>Handled 6-10 technical tickets per month on a 5-6 person team, communicated issue status to stakeholders, and identified recurring tasks suitable for automation.</li>
             </ul>
           </article>
           <article class="card">
             <div class="exp-header">
               <div>
                 <h3>Program Analyst</h3>
-                <div class="exp-company">Param Technologies Inc.</div>
+                <div class="exp-company">Fannie Mae</div>
+                <div class="exp-location">Boston, USA</div>
               </div>
-              <span class="exp-dates">Feb 2024 – Aug 2025</span>
+              <span class="exp-dates">Feb 2024-Aug 2025</span>
             </div>
             <ul class="exp-list">
-              <li>Translated 10–15 user-reported issues and change requests per month into technical tickets on a 4–5 person team. Compared reports and database outputs with source records and escalated discrepancies with evidence.</li>
-              <li>Tracked issues through resolution, verified outputs against original requirements, and documented troubleshooting steps, expected behavior, and follow-up actions.</li>
+              <li>Translated 10-15 user-reported issues and change requests per month into technical tickets on a 4-5 person team, prioritizing by business impact.</li>
+              <li>Compared reports and database outputs against source records to identify data discrepancies and validate reporting accuracy.</li>
+              <li>Documented troubleshooting steps, expected behavior, and supporting evidence for technical issues to support reproducible resolution.</li>
+              <li>Escalated discrepancies and tracked issues through resolution and follow-up with stakeholders.</li>
+              <li>Validated software changes and report outputs against original requirements before closing issues.</li>
             </ul>
           </article>
         </div>
@@ -457,7 +470,7 @@
     <div class="container footer-inner">
       <div>
         <strong>Bhuvana Chandra Maradani — Recruiter Portfolio</strong>
-        <p>Static showcase. No API keys, tokens, or Saanvi source are published here. GitHub Pages is not live until this change is merged and Pages is enabled.</p>
+        <p>Live at <a href="https://bhuvan9182.github.io/saanvi-portfolio/">https://bhuvan9182.github.io/saanvi-portfolio/</a>. No API keys, tokens, or Saanvi source are published here.</p>
       </div>
       <a class="btn btn-ghost" href="#top">Back to top</a>
     </div>
