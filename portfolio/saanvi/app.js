@@ -453,7 +453,7 @@
       route: "Desktop only · Confirm-gated",
       kind: "desktop-only",
       reply: () =>
-        "Desktop only — destructive file, temp, recycle bin, and process termination actions never run in this web sandbox. On Windows desktop, they require fail-closed spoken yes/no confirmation with ALLOW_DESTRUCTIVE=false by default."
+        "Desktop only — destructive file, temp, recycle bin, and process termination actions never run in this web sandbox. On the Windows desktop build, they require fail-closed spoken yes/no confirmation."
     },
     {
       match: /\b(screenshot|screen\s*shot|record\s+screen|screen\s+record|capture\s+screen)\b/i,

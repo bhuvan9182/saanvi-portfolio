@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saanvi — Voice-First Desktop AI Copilot</title>
-  <meta name="description" content="Saanvi is a modular, local-first Windows voice assistant by Bhuvana Chandra featuring 71 zero-token local skills, 12 voice shortcuts, and fail-closed safety guardrails.">
+  <meta name="description" content="Saanvi upgrade pull request: replies switch among English, Telugu, Hindi, and Tamil. Whisper uses auto language detection, with Google STT fallback.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -70,7 +70,7 @@
           </div>
           <h1>A voice-first desktop copilot built to <span class="accent-gradient">act locally first</span>.</h1>
           <p class="hero-lead">
-            Saanvi is a modular Python 3.11+ &amp; LangChain voice assistant supporting <strong>English, Telugu, Hindi, and Tamil</strong>, designed as a <strong>doer and productivity hub</strong> rather than a chat-only wrapper. Routine utterances resolve through <strong>71 zero-token local skill handlers</strong>, spoken timers, Playwright browser automation, schema validation, PII redaction, and Prometheus/Grafana monitoring — reserving cloud LLMs for complex reasoning, briefings, research, and website design.
+            On the open upgrade pull request, Saanvi replies switch among <strong>English, Telugu, Hindi, and Tamil</strong>. Whisper uses auto language detection, with Google STT fallback. The current showcase still lists <strong>71 local skill handlers</strong> and spoken timers. LangChain tool calling, Pydantic schemas, Prometheus, Grafana config, and docker-compose were tested on that open pull request, which is not merged.
           </p>
 
           <div class="hero-actions">
@@ -96,9 +96,9 @@
               <span>Hey Spark–inspired expansions</span>
             </div>
             <div class="stat-card">
-              <dt>Verified</dt>
-              <dd>11 &amp; 66</dd>
-              <span>11/11 unit tests · 66/66 live phrases</span>
+              <dt>Upgrade pytest</dt>
+              <dd>59 passed</dd>
+              <span>0 failed · Actions pytest succeeded</span>
             </div>
           </dl>
         </div>
@@ -333,7 +333,7 @@
           <div class="section-kicker">config/shortcuts.json</div>
           <h2>12 Voice Shortcuts</h2>
           <p class="section-sub">
-            Inspired by Hey Spark, compact spoken triggers expand into structured, concise prompts. Click any shortcut to preview its simulated reply in the demo above — zero API tokens spent.
+            Compact spoken triggers expand into structured prompts for the LLM path. The browser demo shows a simulated reply and does not spend API tokens.
           </p>
         </div>
 
@@ -368,7 +368,7 @@
           <article class="card safety-card">
             <span class="pill pill-desktop">Guardrailed</span>
             <h3>Non-Destructive Default</h3>
-            <p>Runs with <code>ALLOW_DESTRUCTIVE=false</code> by default alongside explicit root allowlists and safety responder checks. Confirm-gated skills cover shutdown, restart, sleep, hibernate, empty Recycle Bin, clear temp files, kill process, delete file, clear notes, and clear calendar.</p>
+            <p>On the upgrade branch, <code>ALLOW_DESTRUCTIVE</code> defaults to false. Fail-closed confirmation tests passed. An unclear answer defaults to no.</p>
           </article>
 
           <article class="card safety-card">
@@ -414,7 +414,7 @@
               </div>
               <span class="pill pill-amber">Demo Video Placeholder · 16:9</span>
               <h3>Saanvi Desktop Voice Walkthrough</h3>
-              <p>Drop in a recorded <code>&lt;video controls&gt;</code> MP4/WebM source or embed iframe here to showcase wake-word activation, zero-token skills, and fail-closed spoken confirmation.</p>
+              <p>No demo video file is in this repository, so no video is embedded.</p>
               <code>&lt;!-- Replace [data-media-slot="demo-video"] with &lt;video&gt; or &lt;iframe&gt; --&gt;</code>
             </div>
           </div>
@@ -423,8 +423,8 @@
             <figure class="media-slot media-shot-slot" data-media-slot="screenshot-1">
               <div class="media-slot-inner">
                 <span class="pill pill-safe">Screenshot Slot 01</span>
-                <h4>66/66 Live Feature Check Report</h4>
-                <p>Reserved for the generated HTML report from <code>scripts/run_oss_live_check.py</code>.</p>
+                <h4>Verification capture</h4>
+                <p>No screenshot file is embedded here.</p>
               </div>
             </figure>
 
@@ -455,7 +455,7 @@
           <div class="section-kicker">Verification</div>
           <h2>How It Was Tested</h2>
           <p class="section-sub">
-            Verified across an automated non-destructive unit smoke suite and a live Saanvi-style phrase runner.
+            The verified upgrade result is 59 pytest tests passed and 0 failed. GitHub CI pytest succeeded on the open upgrade pull request.
           </p>
         </div>
 
@@ -463,38 +463,41 @@
           <article class="card test-summary-card">
             <div class="test-header">
               <div>
-                <span class="pill pill-safe">Passing</span>
-                <h3>Unit Smoke Suite</h3>
-                <p class="mono-muted">test_oss_new_features.py</p>
+                <span class="pill pill-safe">Verified</span>
+                <h3>Upgrade pytest suite</h3>
+                <p class="mono-muted">python -m pytest -q</p>
               </div>
               <div class="score-badge">
-                <strong>11 / 11</strong>
-                <span>0 failures · 0 errors</span>
+                <strong>59 passed</strong>
+                <span>0 failed</span>
               </div>
             </div>
-            <ul id="unit-tests-list" class="check-list"></ul>
+            <ul class="check-list">
+              <li>Recorded result: 59 passed, 0 failed</li>
+              <li>Mocks were used; no real API keys were set</li>
+              <li>This public page does not include the private assistant source</li>
+            </ul>
           </article>
 
           <article class="card test-summary-card">
             <div class="test-header">
               <div>
-                <span class="pill pill-safe">Verified Locally</span>
-                <h3>Live Saanvi-Style Phrase Runner</h3>
-                <p class="mono-muted">scripts/run_oss_live_check.py</p>
+                <span class="pill pill-safe">GitHub Actions</span>
+                <h3>ci / pytest</h3>
+                <p class="mono-muted">Open upgrade pull request</p>
               </div>
               <div class="score-badge">
-                <strong>66 / 66</strong>
-                <span>phrases handled locally</span>
+                <strong>Succeeded</strong>
+                <span>Open upgrade pull request</span>
               </div>
             </div>
             <p class="test-desc">
-              Exercises local skills end-to-end in a realistic Saanvi session without touching destructive OS operations or paid LLM endpoints:
+              GitHub CI pytest succeeded on the open upgrade pull request.
             </p>
             <ul class="check-list">
-              <li>All 66 tested phrases resolved locally through deterministic handlers</li>
-              <li>Optional calendar and email actions can be skipped cleanly during unattended runs</li>
-              <li>Destructive confirmations are forced to decline to prove fail-closed cancellation</li>
-              <li>Generates an HTML verification report under <code>./logs/</code> alongside desktop proof</li>
+              <li>Recorded result: 59 passed, 0 failed</li>
+              <li>GitHub CI pytest conclusion: success</li>
+              <li>LangChain, Grafana, and docker-compose are described only as upgrade-PR work</li>
             </ul>
           </article>
         </div>
@@ -588,7 +591,7 @@
           <div class="section-kicker">Self-Hosted Setup</div>
           <h2>Run It Yourself with Your Own API Key</h2>
           <p class="section-sub">
-            No API keys are bundled with Saanvi or this portfolio site. Configure your own provider key locally (or run local Ollama) with <code>ALLOW_DESTRUCTIVE=false</code> enabled by default.
+            No API keys are bundled with Saanvi or this portfolio site. Configure your own provider key locally, or run local Ollama. Risky actions still ask for spoken confirmation.
           </p>
         </div>
 
@@ -646,11 +649,8 @@ ALLOW_DESTRUCTIVE=false</code></pre>
             <pre><code id="code-run"># Start Saanvi
 python main.py
 
-# Run the non-destructive unit smoke test suite (11/11)
-python test_oss_new_features.py
-
-# Run the live local feature check (66/66 — writes HTML report to ./logs/)
-python scripts/run_oss_live_check.py</code></pre>
+# Run the upgrade pytest suite
+python -m pytest -q</code></pre>
           </div>
         </div>
       </div>
