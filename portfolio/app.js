@@ -19,7 +19,7 @@
         "LLM APIs",
         "LLM tool calling",
         "LangChain4j",
-        "LangChain, Saanvi upgrade PR",
+        "LangChain structured tool calling",
         "Gemini API",
         "Whisper",
         "Optical character recognition (OCR)",
@@ -51,7 +51,7 @@
         "Version control (Git)",
         "CI/CD",
         "Prometheus",
-        "Grafana, Saanvi upgrade PR",
+        "Grafana",
         "Authentication",
         "Secure application design"
       ]
